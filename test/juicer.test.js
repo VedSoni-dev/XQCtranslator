@@ -54,3 +54,46 @@ test("zerg rush counts as a swarm", () => {
   const r = translate("just zerg rush the bugs");
   assert.ok(r.matches.some((m) => m.term === "fan out parallel subagents"));
 });
+
+test("works for normal people too (web app)", () => {
+  const r = translate("bro it keeps logging me out and the page jumps around when it loads and it looks weird on my phone");
+  assert.deepStrictEqual(r.do, [
+    "The session expires too early (session / refresh-token lifetime)",
+    "Layout shift (CLS) when it loads",
+    "A responsive layout bug on small viewports",
+  ]);
+});
+
+test("works for AI apps", () => {
+  const r = translate("so like the ai makes stuff up and it forgets what we said, can you make the ai know about my docs");
+  const terms = r.matches.map((m) => m.term);
+  assert.ok(terms.some((t) => t.startsWith("hallucinations")));
+  assert.ok(terms.some((t) => t.startsWith("context loss")));
+  assert.ok(terms.some((t) => t.startsWith("retrieval-augmented generation")));
+});
+
+test("works for shipping", () => {
+  const r = translate("it works on my machine but not on the server and theres a red x on github, put it online");
+  assert.deepStrictEqual(r.do, [
+    "An environment mismatch (dev vs prod config): it fails on the server",
+    "Failing CI checks",
+    "Deploy to production (hosting)",
+  ]);
+});
+
+test("senior engineer says plan first for risky multi-part work", () => {
+  const r = translate("bro it keeps logging me out and the page jumps around when it loads and it looks weird on my phone");
+  assert.strictEqual(r.call.plan, true);
+  assert.match(r.call.lines[0], /^Plan first/);
+});
+
+test("senior engineer says just do it for tiny work", () => {
+  const r = translate("add a dark mode toggle to the settings page");
+  assert.strictEqual(r.call.plan, false);
+  assert.match(r.call.lines.join(" "), /Fast model/);
+});
+
+test("senior engineer refuses a pointless swarm", () => {
+  const r = translate("swarm it and fix the typo in the footer");
+  assert.match(r.call.lines.join(" "), /Subagents: No/);
+});

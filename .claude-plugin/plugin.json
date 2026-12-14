@@ -1,6 +1,6 @@
 {
   "name": "xqc-translator",
-  "description": "Turns rambling, dictated prompts into precise technical specs before the agent starts coding. Juicer-to-engineer translation.",
+  "description": "Turns mumbo jumbo into proper AI terminology, then tells you how a senior engineer would run it (plan or not, which model, subagents).",
   "version": "1.0.0",
   "license": "MIT",
   "keywords": ["dictation", "voice", "prompting", "skill", "meme"]

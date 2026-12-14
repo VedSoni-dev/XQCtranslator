@@ -5,7 +5,7 @@
     {
       "name": "xqc-translator",
       "source": "./",
-      "description": "Turns rambling, dictated prompts into precise technical specs before the agent starts coding."
+      "description": "Turns mumbo jumbo into proper AI terminology, then tells you how a senior engineer would run it."
     }
   ]
 }

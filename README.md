@@ -2,11 +2,15 @@
 
 # 🧃 xQc Translator
 
-### *"Chat, make the guy go boing when he bonks the other guy, you know what I mean?"*
-### ↓
-### *"Add squash-and-stretch with elastic easing to the player character on collision with enemy entities."*
+### Mumbo jumbo in. Proper AI terminology out.
 
-**A skill for Claude Code and Codex that turns your unhinged, dictated, 3-minute-long prompt into a spec an engineer would actually write. Then it does the work.**
+*"bro it keeps logging me out and the page jumps around when it loads"*
+↓
+*"Session expires too early (refresh-token lifetime). Fix layout shift (CLS) on load."*
+
+**A skill for Claude Code and Codex. You say it however it comes out, typed or dictated. Your agent hears it in the words an engineer would use, so it knows exactly what to do. Then it does it.**
+
+🌐 **[Try it in your browser](https://vedsoni-dev.github.io/XQCtranslator/)**
 
 ![license](https://img.shields.io/badge/license-MIT-green) ![deps](https://img.shields.io/badge/dependencies-0-blue) ![juice](https://img.shields.io/badge/juice-100%25-orange) ![works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-purple)
 
@@ -14,27 +18,81 @@
 
 ---
 
-## 📺 You might have seen this clip
-
-> **"XQC JUST REALIZED HE NEEDS TO BUILD A TRANSLATOR FOR HIMSELF 😭"**
-> 🎥 [Watch the clip on X](https://x.com/vishalvinjapuri/status/2132267315928674490/video/1) · via [@vishalvinjapuri](https://x.com/vishalvinjapuri)
-
-The context, as [@wirelyss summed it up](https://x.com/wirelyss/status/2132268710236766616):
-
-> xQc is a natural & a genius prompter
-> \> gets told to ask AI for terminology so he can describe what he wants better
-> \> decides to build a translator
-> \> when he speaks it translates it for him with better terminology for AI
-
-Also from the same stream: he spent **three and a half minutes yelling a single prompt at Codex.** This skill has a juice level for exactly that. It's called `Codex TED Talk 🎤`.
-
-So here's the translator. Open source. For every juicer who dictates prompts. 🫡
-
----
-
 ## 🤔 What it does
 
-You talk to your coding agent the way you actually talk. With dictation, Wispr Flow, SuperWhisper, macOS dictation, whatever. It comes out like this:
+You know what you want. You just don't know what it's called. So you talk to your coding agent the way you actually talk, typed or through dictation (Wispr Flow, SuperWhisper, macOS dictation, whatever):
+
+```
+so basically my app thing it keeps logging me out like every five minutes and the page
+jumps around when it loads and on my phone it looks weird, oh and make the AI not make
+stuff up, it should like know about our docs
+```
+
+Before writing a single line of code, the agent replies:
+
+```
+🧃 TRANSLATED (juice level: Mild Juicer)
+
+Goal: Fix three UX bugs and ground the assistant's answers in the docs.
+
+Do:
+- Session expiry: extend the session or refresh the token silently (currently ~5 min)
+- Layout shift on load: reserve space for images and fonts (CLS)
+- Responsive layout bug at phone widths
+- Retrieval-augmented generation (RAG) over /docs, answers cite their sources
+
+Assumed: "the AI" = the chat assistant in src/assistant/, "our docs" = /docs markdown.
+
+🧐 SENIOR ENGINEER'S CALL
+- Plan first. This touches auth and the AI pipeline. You don't freestyle that.
+- Model: strongest model, high reasoning. This needs thinking, not typing.
+- Checkpoint: commit before it starts.
+- Verify: reproduce the logout first. Then prove it's fixed.
+
+→ Plan first (recommended) / Just do it
+```
+
+…then it builds that, and ends with:
+
+```
+📖 Word of the day: CLS (cumulative layout shift) — how much the page jumps while loading.
+```
+
+So you get what you meant **and** you slowly learn the words.
+
+### 🧐 Then the senior engineer weighs in
+
+Translating the words is half of it. The other half is knowing **how** to run the job, and that's what separates a pro from someone yelling at Codex. So right under the translation, the skill makes the call a professional AI engineer would make, sternly:
+
+- **Plan first, or just do it.** Three changes touching auth? Plan mode. A typo? Don't you dare plan a typo.
+- **Which model and how much reasoning.** Strongest model and high reasoning for architecture, security and mystery bugs. Fast model for a margin tweak. Tells you the `/model` command.
+- **Subagents or not.** Yes for truly independent parts, capped. *No* when you asked to swarm a one-file job.
+- **Checkpoint.** Commit before it starts.
+- **Verify.** Reproduce, fix, prove. "Should work now" is not proof.
+
+And it doesn't just lecture: when a plan is the right call, you get the choice, **Plan first (recommended)** or **Just do it**, and in Claude Code it switches into plan mode when you pick it.
+
+### It works on anything
+
+| You say | Your agent hears |
+| --- | --- |
+| "it keeps logging me out" | session expiry (refresh-token lifetime) |
+| "the page jumps around when it loads" | layout shift (CLS) |
+| "remember the result so it's faster" | caching |
+| "do it every night" | a scheduled job (cron) |
+| "it just spins forever" | the request hangs (missing timeout) |
+| "only admins can see it" | role-based access control |
+| "it works on my machine but not on the server" | environment mismatch (dev vs prod config) |
+| "the AI makes stuff up" | hallucinations (ground answers in sources) |
+| "the AI forgets what we said" | context window / conversation memory |
+| "make the AI know about my docs" | retrieval-augmented generation (RAG) |
+| "let it search the web" | tool use / function calling |
+| "it freezes for a sec when you hit" | hit-stop |
+| "swarm it" | parallel subagent fan-out |
+
+Web, backend, data, AI apps, games, scripts. The built-in glossary covers the common ones; for everything else your agent already knows the terminology. You just never had to know it.
+
+### The game dev one (where it started)
 
 ```
 ok chat so like when my guy hits the other guy i want the screen to like shake and stuff
@@ -42,7 +100,7 @@ and it like freezes for a sec when you hit you know what i mean and also more gu
 the longer you play WHAT no no no no and the game is so laggy bro and dont break the menu thing
 ```
 
-The skill kicks in, and before writing a single line of code the agent replies with:
+becomes:
 
 ```
 🧃 TRANSLATED (juice level: Full Juicer)
@@ -61,16 +119,11 @@ Don't:
 Assumed: "my guy" = Player in src/player.js, "other guy" = Enemy.
 ```
 
-…then it builds that, and ends with:
-
-```
-📖 Word of the day: hit-stop — pausing the game for a few frames on impact.
-```
-
-So you get what you meant **and** you slowly learn the words. That was the whole advice from the clip. Now it's automatic.
 
 ### Features
 
+- 🌍 **Works for everyone, on any project.** You don't need to know a single term. That's the point.
+- 🧐 **A stern senior engineer built in.** Tells you when to plan, which model and reasoning level to use, and when swarming is just burning money. Then offers plan mode.
 - 🎙️ **Built for dictation.** Handles run-ons, no punctuation, stutters (`no no no no`), mid-sentence mind changes (last one wins), and random `WHAT`.
 - 🐝 **Speaks the swarm dialect.** "Swarm it", "zerg it", "PAUSE", "board meeting", "make Astra the boss": translated *and* acted on. [See below](#-the-swarm-dialect).
 - 🧠 **Resolves "the thing" from your actual code.** "The guy" becomes `Player.ts`, not a guess.
@@ -78,7 +131,25 @@ So you get what you meant **and** you slowly learn the words. That was the whole
 - 🧃 **Juice level rating:** `Clear` → `Mild Juicer` → `Certified Juicer` → `Full Juicer` → `Codex TED Talk 🎤`
 - 📖 **Word of the day** so you level up your prompting vocabulary.
 - 🤫 **Leaves clear prompts alone.** If you already said it right, it just does the task.
-- 🔌 **Offline CLI** (`juicer`) with 70+ built-in translations, zero dependencies.
+- 🔌 **Offline CLI** (`juicer`) with 110+ built-in translations, zero dependencies.
+
+## 📺 Where it came from: you might have seen this clip
+
+> **"XQC JUST REALIZED HE NEEDS TO BUILD A TRANSLATOR FOR HIMSELF 😭"**
+> 🎥 [Watch the clip on X](https://x.com/vishalvinjapuri/status/2132267315928674490/video/1) · via [@vishalvinjapuri](https://x.com/vishalvinjapuri)
+
+The context, as [@wirelyss summed it up](https://x.com/wirelyss/status/2132268710236766616):
+
+> xQc is a natural & a genius prompter
+> \> gets told to ask AI for terminology so he can describe what he wants better
+> \> decides to build a translator
+> \> when he speaks it translates it for him with better terminology for AI
+
+Also from the same stream: he spent **three and a half minutes yelling a single prompt at Codex.** This skill has a juice level for exactly that. It's called `Codex TED Talk 🎤`.
+
+He was right, and not just for him. Everyone who talks to an AI hits the same wall: you know what you want, not what it's called. So here's the translator he described. Open source, for everyone. 🫡
+
+---
 
 ---
 

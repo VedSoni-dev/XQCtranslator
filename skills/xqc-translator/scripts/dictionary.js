@@ -31,6 +31,62 @@
     [/\bmake no mistakes\b/, "verify before reporting done (run the tests / playtest)", "Agents can't promise zero mistakes, but they can check their work.", "directive"],
     [/\bis it fixed(?: already)? or not\b/, "report status with evidence (test output or repro steps)", "\"Fixed\" means you saw it work, not that the code changed.", "directive"],
 
+    // ---------- web / frontend ----------
+    [/\b(?:it )?keeps? (?:logging|kicking|signing) me out\b/, "the session expires too early (session / refresh-token lifetime)", "Auth tokens have a lifetime; extend it or refresh silently."],
+    [/\b(?:the )?page (?:jumps?|shifts?|moves?) (?:around|when it loads)\b/, "layout shift (CLS)", "Content moving after load, usually images or fonts without reserved space."],
+    [/\b(?:it'?s |it is |the (?:page|site|app) is )?(?:slow to load|takes forever to load|loads? (?:really )?slow(?:ly)?)\b/, "slow initial load (bundle size / time to first paint)", "Measure with Lighthouse; ship less JavaScript first."],
+    [/\b(?:just )?(?:a )?(?:white|blank) (?:screen|page)\b/, "a blank render (likely an uncaught error on mount)", "Open the console; something threw before anything drew."],
+    [/\b(?:it |everything )?(?:goes away|disappears|resets) when (?:i|you) (?:refresh|reload)\b/, "state isn't persisted across reloads", "Save it to storage, the URL, or the backend."],
+    [/\blooks? (?:weird|bad|broken|off|messed up) on (?:my )?(?:phone|mobile)\b/, "a responsive layout bug on small viewports", "Test at 390px wide; fix with flexible layout and media queries."],
+    [/\b(?:the )?(?:little )?(?:message|notification) (?:thing )?that pops up(?: and goes away)?\b/, "a toast notification", "A brief, non-blocking message that dismisses itself."],
+    [/\b(?:the )?(?:spinny|spinning) (?:thing|wheel|circle)\b/, "loading spinner", "Indicator shown while async work is pending."],
+    [/\b(?:the )?drop ?down (?:thing|menu|box)\b/, "a select / dropdown menu", "A control that reveals a list of options."],
+    [/\bsearch (?:bar )?thing\b/, "a search input (debounced queries)", "Wait ~300ms after typing stops before searching."],
+    [/\b(?:it )?keeps? loading (?:more )?(?:as|when) (?:i|you) scroll\b|\bloads? more when (?:i|you) scroll\b/, "infinite scroll (paginate on scroll)", "Fetch the next page when the user nears the bottom."],
+    [/\bmake sure (?:people|they|users) (?:type|put in|enter) (?:it |stuff )?(?:right|correctly)\b/, "input validation", "Check the format before accepting the value, with a clear error."],
+    [/\blog ?in (?:thing|stuff|page)\b|\bsign ?in (?:thing|stuff)\b/, "the authentication flow", "Sign-up, sign-in, sessions, sign-out."],
+    [/\b(?:only|just) (?:admins?|me|certain people|some people) can (?:see|do|access|edit)\b/, "role-based access control (authorization)", "Who can do what, checked on the server."],
+
+    // ---------- backend / APIs ----------
+    [/\bwhere (?:the|my|all the) (?:data|stuff|info) (?:lives|is stored|goes|gets saved)\b/, "the database", "Where persistent data is stored and queried."],
+    [/\b(?:it )?(?:sends|talks to|calls|asks) the (?:server|backend|other (?:app|site|service))\b/, "makes an API request", "Client calls an endpoint and handles the response."],
+    [/\b(?:it )?(?:hangs|just spins|loads forever|never finishes)\b/, "the request hangs (missing timeout / unresolved promise)", "Something is awaited that never resolves."],
+    [/\b(?:it )?(?:crashes|dies|breaks) when (?:a lot of|too many|lots of) (?:people|users)\b/, "fails under load (scalability / concurrency limits)", "Load-test it; find the bottleneck."],
+    [/\b(?:do|run) (?:it|this|that) (?:every|once a) (?:day|hour|night|week|morning)\b/, "a scheduled job (cron)", "Runs automatically on a time schedule."],
+    [/\b(?:do|run) (?:it|this|that) in the background\b/, "a background job (queue worker)", "Work done outside the request so the UI stays fast."],
+    [/\bremember (?:it|the result|the answer|stuff) so it(?:'?s| is| gets)? faster\b/, "caching", "Store a computed result and reuse it until it's stale."],
+    [/\b(?:the )?secret (?:password|key|stuff|token)s?\b|\bapi key thing\b/, "secrets (environment variables, never committed)", "Keep keys out of the code and out of git."],
+    [/\bsend (?:them |people |users |me )?an? (?:email|text|message) when\b/, "trigger a notification on the event when", "Event-driven email / SMS."],
+    [/\bconnect (?:it )?to (?:the )?\w+(?:'s)? (?:thing|api|stuff)\b/, "integrate with the third-party API", "Auth, requests, rate limits, error handling."],
+
+    // ---------- data ----------
+    [/\b(?:the )?(?:spreadsheet|excel) (?:thing|file|stuff)\b/, "CSV / tabular data import", "Parse rows into typed records."],
+    [/\b(?:a )?(?:chart|graph) (?:thing )?(?:that|to) shows?\b/, "a data visualization of", "Pick the chart from the question, not the other way round."],
+    [/\bsame (?:thing|row|entry|item) (?:shows up )?(?:twice|two times|multiple times)\b/, "duplicate records (deduplicate)", "Detect by a unique key and merge or drop."],
+
+    // ---------- shipping / devops ----------
+    [/\b(?:put|get) (?:it|this) (?:online|on the internet|live)\b/, "deploy to production (hosting)", "Build, host, set the domain and env vars."],
+    [/\bworks? on my (?:computer|machine|pc|laptop) but not\b/, "an environment mismatch (dev vs prod config): it fails", "Different env vars, versions or paths."],
+    [/\b(?:the )?(?:red|failing) (?:x|check|checks|tests?) on github\b/, "failing CI checks", "Read the CI log; reproduce locally."],
+    [/\b(?:undo|go back on|revert) (?:what you just did|the last thing|that change)\b/, "revert the last change", "Roll back the most recent edit or commit."],
+    [/\bupdate (?:all )?the (?:packages|libraries|stuff it uses)\b/, "upgrade dependencies", "Bump versions, then re-run the tests."],
+
+    // ---------- AI / LLM apps ----------
+    [/\bmake the ai (?:remember|know about|read) (?:my|the|our) (?:docs?|files?|stuff|data|notes)\b/, "retrieval-augmented generation (RAG) over the documents", "Search relevant chunks and put them in the prompt."],
+    [/\b(?:the ai |it )?makes (?:stuff|things|shit) up\b/, "hallucinations (ground answers in sources)", "Give it the facts and ask for citations."],
+    [/\b(?:it |the ai )?forgets? (?:what we (?:said|talked about)|everything|stuff from before)\b/, "context loss (context window / conversation memory)", "Older turns fall out; summarize or store them."],
+    [/\b(?:type|write) (?:it )?out (?:word by word|as it goes|live)\b/, "streaming responses", "Show tokens as they arrive."],
+    [/\blet (?:the ai|it) (?:use|click|run|call|search) (?:stuff|tools|things|the web|the \w+)\b/, "tool use / function calling", "The model asks to call a function; your code runs it."],
+    [/\b(?:answer|reply|give it back) in (?:the same|a fixed|a consistent) (?:format|shape)\b/, "structured output (JSON schema)", "Constrain the response to a schema."],
+    [/\bthe (?:instructions|rules) (?:the ai|it) (?:always )?follows\b/, "the system prompt", "Standing instructions sent before the conversation."],
+    [/\b(?:check|grade|test) (?:if|whether) (?:the ai|it)(?:'s| is) (?:good|right|getting better)\b/, "evals", "A fixed test set scored automatically, run on every change."],
+
+    // ---------- general code ----------
+    [/\bthe same (?:thing|code) (?:in|on) (?:a lot of|every|all the|multiple) (?:places|pages|files)\b|\bcopy[- ]?pasted? code\b/, "duplicated code (extract a shared function / component)", "Write it once, call it everywhere (DRY)."],
+    [/\b(?:not crash|handle it|don'?t die) when (?:something|stuff|it) (?:goes wrong|fails|breaks)\b/, "error handling with a graceful fallback", "Catch, log, show a useful message, keep running."],
+    [/\b(?:write )?(?:a )?(?:thing|code) (?:to|that) (?:checks?|makes sure) (?:it|everything) (?:still )?works\b/, "automated tests", "Code that verifies behavior on every change."],
+    [/\bwhy (?:is it|does it) (?:doing that|do that|like that)\b/, "find the root cause", "Reproduce, isolate, explain, then fix."],
+
     // ---------- game feel / "juice" ----------
     [/\b(?:make (?:it|the thing) )?(?:look|feel)s? (?:juicy|crispy|crunchy|good|nice|sick|fire|clean)\b/, "add game feel polish (easing, particles, screen shake, hit-stop)", "Game feel = the tiny effects that make actions satisfying."],
     [/\bjuic(?:e|y|ier)\b/, "game feel (\"juice\")", "Feedback effects layered on top of core actions."],

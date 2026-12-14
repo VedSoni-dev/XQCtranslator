@@ -1,7 +1,7 @@
 {
   "name": "xqc-translator",
   "version": "1.0.0",
-  "description": "Turns rambling, dictated prompts into precise technical specs. A skill for Claude Code and Codex.",
+  "description": "Turns mumbo jumbo into proper AI terminology for Claude Code and Codex, with a stern senior-engineer call on how to run it.",
   "license": "MIT",
   "bin": {
     "juicer": "skills/xqc-translator/scripts/juicer.js"

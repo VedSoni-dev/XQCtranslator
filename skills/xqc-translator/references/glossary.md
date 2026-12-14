@@ -25,6 +25,50 @@ Vague thing people say → the word to use instead. The third column is the patt
 | commit a checkpoint (version control) | Commit before big changes so you can roll back. | `use git / save points? / go back to (when it / the version that) worked` |
 | verify before reporting done (run the tests / playtest) | Agents can't promise zero mistakes, but they can check their work. | `make no mistakes` |
 | report status with evidence (test output or repro steps) | "Fixed" means you saw it work, not that the code changed. | `is it fixed( already)? or not` |
+| the session expires too early (session / refresh-token lifetime) | Auth tokens have a lifetime; extend it or refresh silently. | `(it )?keeps? (logging / kicking / signing) me out` |
+| layout shift (CLS) | Content moving after load, usually images or fonts without reserved space. | `(the )?page (jumps? / shifts? / moves?) (around / when it loads)` |
+| slow initial load (bundle size / time to first paint) | Measure with Lighthouse; ship less JavaScript first. | `(it'?s  / it is  / the (page / site / app) is )?(slow to load / takes forever to load / loads? (really )?slow(ly)?)` |
+| a blank render (likely an uncaught error on mount) | Open the console; something threw before anything drew. | `(just )?(a )?(white / blank) (screen / page)` |
+| state isn't persisted across reloads | Save it to storage, the URL, or the backend. | `(it  / everything )?(goes away / disappears / resets) when (i / you) (refresh / reload)` |
+| a responsive layout bug on small viewports | Test at 390px wide; fix with flexible layout and media queries. | `looks? (weird / bad / broken / off / messed up) on (my )?(phone / mobile)` |
+| a toast notification | A brief, non-blocking message that dismisses itself. | `(the )?(little )?(message / notification) (thing )?that pops up( and goes away)?` |
+| loading spinner | Indicator shown while async work is pending. | `(the )?(spinny / spinning) (thing / wheel / circle)` |
+| a select / dropdown menu | A control that reveals a list of options. | `(the )?drop ?down (thing / menu / box)` |
+| a search input (debounced queries) | Wait ~300ms after typing stops before searching. | `search (bar )?thing` |
+| infinite scroll (paginate on scroll) | Fetch the next page when the user nears the bottom. | `(it )?keeps? loading (more )?(as / when) (i / you) scroll / loads? more when (i / you) scroll` |
+| input validation | Check the format before accepting the value, with a clear error. | `make sure (people / they / users) (type / put in / enter) (it  / stuff )?(right / correctly)` |
+| the authentication flow | Sign-up, sign-in, sessions, sign-out. | `log ?in (thing / stuff / page) / sign ?in (thing / stuff)` |
+| role-based access control (authorization) | Who can do what, checked on the server. | `(only / just) (admins? / me / certain people / some people) can (see / do / access / edit)` |
+| the database | Where persistent data is stored and queried. | `where (the / my / all the) (data / stuff / info) (lives / is stored / goes / gets saved)` |
+| makes an API request | Client calls an endpoint and handles the response. | `(it )?(sends / talks to / calls / asks) the (server / backend / other (app / site / service))` |
+| the request hangs (missing timeout / unresolved promise) | Something is awaited that never resolves. | `(it )?(hangs / just spins / loads forever / never finishes)` |
+| fails under load (scalability / concurrency limits) | Load-test it; find the bottleneck. | `(it )?(crashes / dies / breaks) when (a lot of / too many / lots of) (people / users)` |
+| a scheduled job (cron) | Runs automatically on a time schedule. | `(do / run) (it / this / that) (every / once a) (day / hour / night / week / morning)` |
+| a background job (queue worker) | Work done outside the request so the UI stays fast. | `(do / run) (it / this / that) in the background` |
+| caching | Store a computed result and reuse it until it's stale. | `remember (it / the result / the answer / stuff) so it('?s /  is /  gets)? faster` |
+| secrets (environment variables, never committed) | Keep keys out of the code and out of git. | `(the )?secret (password / key / stuff / token)s? / api key thing` |
+| trigger a notification on the event when | Event-driven email / SMS. | `send (them  / people  / users  / me )?an? (email / text / message) when` |
+| integrate with the third-party API | Auth, requests, rate limits, error handling. | `connect (it )?to (the )?w+('s)? (thing / api / stuff)` |
+| CSV / tabular data import | Parse rows into typed records. | `(the )?(spreadsheet / excel) (thing / file / stuff)` |
+| a data visualization of | Pick the chart from the question, not the other way round. | `(a )?(chart / graph) (thing )?(that / to) shows?` |
+| duplicate records (deduplicate) | Detect by a unique key and merge or drop. | `same (thing / row / entry / item) (shows up )?(twice / two times / multiple times)` |
+| deploy to production (hosting) | Build, host, set the domain and env vars. | `(put / get) (it / this) (online / on the internet / live)` |
+| an environment mismatch (dev vs prod config): it fails | Different env vars, versions or paths. | `works? on my (computer / machine / pc / laptop) but not` |
+| failing CI checks | Read the CI log; reproduce locally. | `(the )?(red / failing) (x / check / checks / tests?) on github` |
+| revert the last change | Roll back the most recent edit or commit. | `(undo / go back on / revert) (what you just did / the last thing / that change)` |
+| upgrade dependencies | Bump versions, then re-run the tests. | `update (all )?the (packages / libraries / stuff it uses)` |
+| retrieval-augmented generation (RAG) over the documents | Search relevant chunks and put them in the prompt. | `make the ai (remember / know about / read) (my / the / our) (docs? / files? / stuff / data / notes)` |
+| hallucinations (ground answers in sources) | Give it the facts and ask for citations. | `(the ai  / it )?makes (stuff / things / shit) up` |
+| context loss (context window / conversation memory) | Older turns fall out; summarize or store them. | `(it  / the ai )?forgets? (what we (said / talked about) / everything / stuff from before)` |
+| streaming responses | Show tokens as they arrive. | `(type / write) (it )?out (word by word / as it goes / live)` |
+| tool use / function calling | The model asks to call a function; your code runs it. | `let (the ai / it) (use / click / run / call / search) (stuff / tools / things / the web / the w+)` |
+| structured output (JSON schema) | Constrain the response to a schema. | `(answer / reply / give it back) in (the same / a fixed / a consistent) (format / shape)` |
+| the system prompt | Standing instructions sent before the conversation. | `the (instructions / rules) (the ai / it) (always )?follows` |
+| evals | A fixed test set scored automatically, run on every change. | `(check / grade / test) (if / whether) (the ai / it)('s /  is) (good / right / getting better)` |
+| duplicated code (extract a shared function / component) | Write it once, call it everywhere (DRY). | `the same (thing / code) (in / on) (a lot of / every / all the / multiple) (places / pages / files) / copy[- ]?pasted? code` |
+| error handling with a graceful fallback | Catch, log, show a useful message, keep running. | `(not crash / handle it / don'?t die) when (something / stuff / it) (goes wrong / fails / breaks)` |
+| automated tests | Code that verifies behavior on every change. | `(write )?(a )?(thing / code) (to / that) (checks? / makes sure) (it / everything) (still )?works` |
+| find the root cause | Reproduce, isolate, explain, then fix. | `why (is it / does it) (doing that / do that / like that)` |
 | add game feel polish (easing, particles, screen shake, hit-stop) | Game feel = the tiny effects that make actions satisfying. | `(make (it / the thing) )?(look / feel)s? (juicy / crispy / crunchy / good / nice / sick / fire / clean)` |
 | game feel ("juice") | Feedback effects layered on top of core actions. | `juic(e / y / ier)` |
 | screen shake (camera trauma) | Short random camera offset that decays over time. | `(screen (to  / go(es)? )?shakw* / shakw* the screen)` |
