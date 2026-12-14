@@ -316,6 +316,8 @@ skills/xqc-translator/
   references/glossary.md     generated slang → term glossary
   scripts/dictionary.js      the Juicer Dictionary™
   scripts/juicer.js          offline CLI
+site/                        the GitHub Pages site (live demo runs the same engine)
+scripts/build-site.js        assembles the site into _site/ (CI deploys it)
 test/                        node:test suite (zero deps)
 install.sh / install.ps1     copy the skill into Claude Code + Codex
 ```

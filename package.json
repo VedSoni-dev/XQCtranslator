@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "glossary": "node skills/xqc-translator/scripts/juicer.js --glossary > skills/xqc-translator/references/glossary.md"
+    "glossary": "node skills/xqc-translator/scripts/juicer.js --glossary > skills/xqc-translator/references/glossary.md",
+    "site": "node scripts/build-site.js"
   },
   "engines": {
     "node": ">=18"

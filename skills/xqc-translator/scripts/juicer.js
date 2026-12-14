@@ -85,7 +85,7 @@ function translate(input) {
         .replace(/^(?:i want|i need)\s+/i, "add ")
         .replace(/^(?:no|nah)\b[\s,]*/i, "")
         .replace(/[\s,]+(?:no|nah)$/i, "")
-        .replace(/[\s,]+(?:and|but|so|or|then)$/i, "")
+        .replace(/[\s,]+(?:and|but|so|or|then|oh|ah)$/i, "")
         .replace(/[\s,]+$/g, "")
         .replace(/\s{2,}/g, " ")
         .trim()
