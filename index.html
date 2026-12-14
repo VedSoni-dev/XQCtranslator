@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xQc Translator · Mumbo jumbo in, proper terms out</title>
+<meta name="description" content="An open-source skill for Claude Code and Codex. Say it however it comes out; your agent hears the proper terminology, and a stern senior engineer tells you how to run it.">
+<meta property="og:title" content="xQc Translator">
+<meta property="og:description" content="Mumbo jumbo in. Proper terms out. A skill for Claude Code and Codex.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the translator</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="xQc Translator, back to top">xQc Translator</a>
+  <nav aria-label="Sections">
+    <a href="#try">Try it</a>
+    <a href="#dictionary">Dictionary</a>
+    <a href="#how">How it works</a>
+    <a class="bar-action" href="https://github.com/VedSoni-dev/XQCtranslator">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the counter object is the clip -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="clip reveal">
+      <div class="clip-frame">
+        <blockquote class="twitter-tweet" data-theme="dark" data-align="center" data-dnt="true" data-conversation="none" data-media-max-width="820" data-width="550">
+          <p lang="en" dir="ltr">XQC JUST REALIZED HE NEEDS TO BUILD A TRANSLATOR FOR HIMSELF</p>
+          &mdash; Vishal Vinjapuri (@vishalvinjapuri)
+          <a href="https://twitter.com/vishalvinjapuri/status/2132267315928674490">Watch the clip on X</a>
+        </blockquote>
+      </div>
+    </figure>
+
+    <h1 id="hero-title" class="wordmark reveal">xQc Translator</h1>
+    <p class="hero-line reveal">Mumbo jumbo in. Proper terms out.</p>
+
+    <div class="hero-row reveal">
+      <span>For Claude Code and Codex</span>
+      <a class="button" href="https://github.com/VedSoni-dev/XQCtranslator#-install">Get it on GitHub</a>
+      <span>Free and open source</span>
+    </div>
+    <p class="hero-credit reveal">Told to learn the terminology, he decided to build a translator instead. So we did. Clip via <a href="https://x.com/vishalvinjapuri/status/2132267315928674490">@vishalvinjapuri</a>.</p>
+  </section>
+
+  <!-- SHOWCASE: two giant words compared -->
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="compare-top">
+      <h2 id="compare-title" class="reveal">Say it badly.</h2>
+      <p class="reveal">You know what you want. You just don't know what it's called. Dictate it, ramble it, say "thing" eleven times. Your agent hears the word an engineer would use, so Claude Code or Codex knows exactly what to do. Then a stern senior engineer tells you how to run it. Below: in plain, what you said; in italic, what your agent hears.</p>
+    </div>
+    <div class="specimens" aria-live="off">
+      <div class="specimen" aria-label="What you said">
+        <p class="specimen-word" data-said style="--n:3">yap</p>
+      </div>
+      <div class="specimen specimen-b" aria-label="What your agent hears">
+        <p class="specimen-word" data-heard style="--n:4">spec</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LIVE THING: the translator as a command list -->
+  <section class="try" id="try" aria-labelledby="try-label">
+    <div class="console" data-ui>
+      <label id="try-label" for="yap" class="sr">Type or dictate your prompt</label>
+      <div class="console-input">
+        <textarea id="yap" rows="2" spellcheck="false" placeholder="Say it however it comes out">bro it keeps logging me out and the page jumps around when it loads and it looks weird on my phone, oh and the ai makes stuff up</textarea>
+        <div class="console-tools">
+          <button type="button" class="tool" id="mic" hidden aria-pressed="false">Dictate</button>
+          <button type="button" class="tool" id="another">Another example</button>
+          <button type="button" class="tool" id="copy">Copy as a prompt</button>
+        </div>
+      </div>
+      <p class="console-meta" id="meta" aria-live="polite">Juice level: Certified Juicer</p>
+
+      <ul class="rows" id="rows" role="listbox" aria-label="Translation">
+        <li role="option" aria-selected="true" class="row is-on"><span class="row-term">The session expires too early (session / refresh-token lifetime)</span><span class="row-said">from "it keeps logging me out"</span><span class="row-why">Auth tokens have a lifetime; extend it or refresh silently.</span></li>
+        <li role="option" aria-selected="false" class="row"><span class="row-term">Layout shift (CLS) when it loads</span><span class="row-said">from "the page jumps around"</span></li>
+        <li role="option" aria-selected="false" class="row"><span class="row-term">A responsive layout bug on small viewports</span><span class="row-said">from "looks weird on my phone"</span></li>
+        <li role="option" aria-selected="false" class="row"><span class="row-term">Hallucinations (ground answers in sources)</span><span class="row-said">from "the ai makes stuff up"</span></li>
+      </ul>
+
+      <div class="call" id="call">
+        <h3 class="call-title">Senior engineer's call</h3>
+        <ul class="call-lines" id="call-lines">
+          <li>Plan first. This touches session and 3 other things. You don't freestyle that.</li>
+          <li>Model: Strongest model, high reasoning. This needs thinking, not typing.</li>
+          <li>Checkpoint: Commit before it starts. If it goes sideways you roll back, you don't argue with it.</li>
+          <li>Verify: Reproduce it first. Then fix it. Then prove it's fixed. "Should work now" is not proof.</li>
+        </ul>
+        <div class="call-choice" id="call-choice">
+          <button type="button" class="button" data-choice="plan">Plan first (recommended)</button>
+          <button type="button" class="button button-quiet" data-choice="go">Just do it</button>
+        </div>
+        <p class="call-answer" id="call-answer" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE: the dictionaries he was told to read -->
+  <section class="plate" aria-labelledby="plate-title">
+    <figure class="plate-wide reveal">
+      <img src="assets/close-up-samuel-johnson-folio-and-abridged.jpg" alt="Samuel Johnson's 1755 dictionary open at the letter M, columns of dense small type" width="1920" height="1440" loading="lazy">
+    </figure>
+    <div class="plate-side">
+      <h2 id="plate-title" class="reveal">Or read a dictionary</h2>
+      <p class="reveal">That was the cheaper solution offered on stream. Fair, but slow. Here are four, and then the one you actually need.</p>
+      <div class="plate-grid">
+        <img class="reveal" src="assets/american-dictionary-of-the-english-language-1828.jpg" alt="Title page of Noah Webster's American Dictionary of the English Language, 1828" width="1920" height="1198" loading="lazy">
+        <img class="reveal" src="assets/the-new-webster-dictionary-and-complete-vest.jpg" alt="A worn red leather vest-pocket Webster dictionary" width="1771" height="2480" loading="lazy">
+        <img class="reveal" src="assets/webster-s-dictionary.jpg" alt="An old Webster's dictionary lying open, with small engravings of birds" width="1920" height="1440" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- LIST: the dictionary, set like a programme -->
+  <section class="dict" id="dictionary" aria-label="The dictionary">
+    <div class="dict-group">
+      <h2 class="dict-head">Web apps</h2>
+      <dl class="dict-rows">
+        <div class="entry"><dt>it keeps logging me out</dt><dd class="hears">session expiry</dd><dd class="note">refresh-token lifetime</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>the page jumps around</dt><dd class="hears">layout shift</dd><dd class="note">CLS</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>it loads forever</dt><dd class="hears">slow initial load</dd><dd class="note">bundle size, first paint</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>just a white screen</dt><dd class="hears">blank render</dd><dd class="note">uncaught error on mount</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>it resets when I refresh</dt><dd class="hears">unpersisted state</dd><dd class="note">storage, URL or backend</dd><dd class="pos">adj.</dd></div>
+        <div class="entry"><dt>the message that pops up</dt><dd class="hears">toast</dd><dd class="note">non-blocking notice</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>only admins can see it</dt><dd class="hears">role-based access</dd><dd class="note">authorization</dd><dd class="pos">n.</dd></div>
+      </dl>
+    </div>
+    <div class="dict-group">
+      <h2 class="dict-head">Backend and shipping</h2>
+      <dl class="dict-rows">
+        <div class="entry"><dt>remember it so it's faster</dt><dd class="hears">caching</dd><dd class="note">reuse until stale</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>do it every night</dt><dd class="hears">scheduled job</dd><dd class="note">cron</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>it just spins forever</dt><dd class="hears">hanging request</dd><dd class="note">missing timeout</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>it dies when lots of people use it</dt><dd class="hears">fails under load</dd><dd class="note">scalability</dd><dd class="pos">v.</dd></div>
+        <div class="entry"><dt>works on my machine</dt><dd class="hears">environment mismatch</dd><dd class="note">dev vs prod config</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>the red x on GitHub</dt><dd class="hears">failing CI</dd><dd class="note">read the log, reproduce</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>put it online</dt><dd class="hears">deploy to production</dd><dd class="note">hosting, domain, env vars</dd><dd class="pos">v.</dd></div>
+      </dl>
+    </div>
+    <div class="dict-group">
+      <h2 class="dict-head">AI apps</h2>
+      <dl class="dict-rows">
+        <div class="entry"><dt>the AI makes stuff up</dt><dd class="hears">hallucination</dd><dd class="note">ground it in sources</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>it forgets what we said</dt><dd class="hears">context loss</dd><dd class="note">context window</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>make it know about my docs</dt><dd class="hears">RAG</dd><dd class="note">retrieval-augmented generation</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>type it out as it goes</dt><dd class="hears">streaming</dd><dd class="note">tokens as they arrive</dd><dd class="pos">v.</dd></div>
+        <div class="entry"><dt>let it search the web</dt><dd class="hears">tool use</dd><dd class="note">function calling</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>check if it's getting better</dt><dd class="hears">evals</dd><dd class="note">a scored test set</dd><dd class="pos">n.</dd></div>
+      </dl>
+    </div>
+    <div class="dict-group">
+      <h2 class="dict-head">Games</h2>
+      <dl class="dict-rows">
+        <div class="entry"><dt>it freezes for a sec when you hit</dt><dd class="hears">hit-stop</dd><dd class="note">freeze frames on impact</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>can still jump after the ledge</dt><dd class="hears">coyote time</dd><dd class="note">a grace window</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>boing, bouncy, squishy</dt><dd class="hears">squash and stretch</dd><dd class="note">elastic easing</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>the box where he gets hit</dt><dd class="hears">hitbox</dd><dd class="note">or hurtbox</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>falls through the floor</dt><dd class="hears">tunneling</dd><dd class="note">continuous collision</dd><dd class="pos">v.</dd></div>
+        <div class="entry"><dt>it's laggy</dt><dd class="hears">frame-rate drops</dd><dd class="note">frame pacing</dd><dd class="pos">n.</dd></div>
+      </dl>
+    </div>
+    <div class="dict-group">
+      <h2 class="dict-head">Swarm, as spoken on stream</h2>
+      <dl class="dict-rows">
+        <div class="entry"><dt>swarm it, zerg it</dt><dd class="hears">subagent fan-out</dd><dd class="note">parallel, one task each</dd><dd class="pos">v.</dd></div>
+        <div class="entry"><dt>swarm a little bit less</dt><dd class="hears">concurrency cap</dd><dd class="note">said after the crash</dd><dd class="pos">v.</dd></div>
+        <div class="entry"><dt>PAUSE</dt><dd class="hears">kill switch</dd><dd class="note">halt every agent</dd><dd class="pos">interj.</dd></div>
+        <div class="entry"><dt>make Astra the boss</dt><dd class="hears">orchestrator</dd><dd class="note">plans and delegates</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>board meeting</dt><dd class="hears">status sync</dd><dd class="note">done, doing, blocked</dd><dd class="pos">n.</dd></div>
+        <div class="entry"><dt>let it cook</dt><dd class="hears">autonomous run</dd><dd class="note">no stopping to ask</dd><dd class="pos">v.</dd></div>
+        <div class="entry"><dt>I overcooked it</dt><dd class="hears">descope</dd><dd class="note">roll back the last ask</dd><dd class="pos">v.</dd></div>
+      </dl>
+    </div>
+    <p class="dict-more">110+ entries in the <a href="https://github.com/VedSoni-dev/XQCtranslator/blob/main/skills/xqc-translator/references/glossary.md">full glossary</a>. Anything missing, your agent names itself.</p>
+  </section>
+
+  <!-- HOW IT WORKS: accordion of tinted panels -->
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="how-top">
+      <h2 id="how-title" class="reveal">What happens</h2>
+      <p class="reveal">Install the skill once. From then on, when a prompt comes in sounding like a voice memo, Claude Code or Codex translates it, makes the call a professional would make, asks before anything big, and builds it. Clear prompts are left alone.</p>
+    </div>
+    <div class="panels" id="panels">
+      <article class="panel is-open" style="--tone:#26282b;--tone-ink:#eff0f1">
+        <button type="button" class="panel-tab" aria-expanded="true" aria-controls="p1"><span>You yap</span></button>
+        <div class="panel-body" id="p1">
+          <h3>You yap</h3>
+          <p>Typed, dictated, half asleep. Filler, stutters, "no no no, actually blue". All fine.</p>
+          <div class="frag" data-ui><p class="frag-label">Dictation</p><p class="frag-text">so basically my app thing it keeps logging me out like every five minutes and the page jumps around when it loads, oh and make the AI not make stuff up</p></div>
+        </div>
+      </article>
+      <article class="panel" style="--tone:#34373b;--tone-ink:#eff0f1">
+        <button type="button" class="panel-tab" aria-expanded="false" aria-controls="p2"><span>It decodes</span></button>
+        <div class="panel-body" id="p2">
+          <h3>It decodes</h3>
+          <p>The filler goes. The last version of every mind-change wins. Nothing you asked for is dropped.</p>
+          <div class="frag" data-ui><p class="frag-label">Decoding</p><p class="frag-text"><s>so basically</s> my app <s>thing</s> it keeps logging me out <s>like</s> every five minutes and the page jumps around when it loads, <s>oh and</s> make the AI not make stuff up</p></div>
+        </div>
+      </article>
+      <article class="panel" style="--tone:#45494e;--tone-ink:#eff0f1">
+        <button type="button" class="panel-tab" aria-expanded="false" aria-controls="p3"><span>It translates</span></button>
+        <div class="panel-body" id="p3">
+          <h3>It translates</h3>
+          <p>Every vague word becomes the term an engineer would use, matched to the real files in your project.</p>
+          <div class="frag" data-ui><p class="frag-label">Translated</p><p class="frag-text">Session expiry: refresh the token silently (now ~5 min).<br>Layout shift on load: reserve space for images (CLS).<br>Ground answers in /docs with RAG, cite sources.</p></div>
+        </div>
+      </article>
+      <article class="panel" style="--tone:#6a6e74;--tone-ink:#18191b">
+        <button type="button" class="panel-tab" aria-expanded="false" aria-controls="p4"><span>Senior engineer</span></button>
+        <div class="panel-body" id="p4">
+          <h3>The senior engineer</h3>
+          <p>Plan or not, which model, how much reasoning, subagents or not. Stern, short, and then it asks.</p>
+          <div class="frag" data-ui><p class="frag-label">Senior engineer's call</p><p class="frag-text">Plan first. This touches auth. You don't freestyle that.<br>Model: strongest, high reasoning.<br>Commit before it starts.</p></div>
+        </div>
+      </article>
+      <article class="panel" style="--tone:#a3a6ab;--tone-ink:#18191b">
+        <button type="button" class="panel-tab" aria-expanded="false" aria-controls="p5"><span>It builds</span></button>
+        <div class="panel-body" id="p5">
+          <h3>It builds</h3>
+          <p>From the translated spec, not the ramble. Then it proves the fix instead of saying "should work now".</p>
+          <div class="frag" data-ui><p class="frag-label">Done</p><p class="frag-text">src/auth/session.ts, token refresh<br>src/components/Hero.tsx, image dimensions<br>src/assistant/retrieve.ts, new<br>Tests: 41 of 41 passing</p></div>
+        </div>
+      </article>
+      <article class="panel" style="--tone:#d6d8db;--tone-ink:#18191b">
+        <button type="button" class="panel-tab" aria-expanded="false" aria-controls="p6"><span>You learn a word</span></button>
+        <div class="panel-body" id="p6">
+          <h3>You learn a word</h3>
+          <p>One term per task, so next time you can just say it. Which was the advice in the first place.</p>
+          <div class="frag" data-ui><p class="frag-label">Word of the day</p><p class="frag-text">CLS, cumulative layout shift: how much the page jumps while it loads.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA: one word is the button -->
+  <a class="cta" href="https://github.com/VedSoni-dev/XQCtranslator#-install">
+    <span class="cta-note">Opens the install steps. Two commands in Claude Code, one script for Codex.</span>
+    <svg class="cta-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 36 12M16 12h20v20" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    <span class="cta-word">Install</span>
+  </a>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-notes">
+      <p class="mark">xQc Translator</p>
+      <p>A skill for Claude Code and Codex. MIT licensed.</p>
+      <p>Fan-made. Not affiliated with xQc, Anthropic or OpenAI.</p>
+    </div>
+    <a href="#top">Back to top</a>
+  </div>
+  <a class="foot-contact" href="https://github.com/VedSoni-dev/XQCtranslator">VedSoni-dev/<br>XQCtranslator</a>
+  <div class="foot-meta">
+    <span><a href="https://github.com/VedSoni-dev/XQCtranslator#readme">README</a> · <a href="https://github.com/VedSoni-dev/XQCtranslator/issues">Issues</a></span>
+    <span>Clip by <a href="https://x.com/vishalvinjapuri/status/2132267315928674490">@vishalvinjapuri</a> · context by <a href="https://x.com/wirelyss/status/2132268710236766616">@wirelyss</a></span>
+    <span>Open source, 2026</span>
+  </div>
+  <p class="foot-credits">Photographs: Samuel Johnson's dictionaries, letter M, by Jkarjalainen, CC BY-SA 3.0; American Dictionary of the English Language 1828, by Cullen328, CC BY-SA 3.0; Webster's Dictionary, by Mauro Cateb, CC BY-SA 4.0; vest-pocket Webster, by StanglMichael, CC0. All via Wikimedia Commons.</p>
+</footer>
+
+<script src="dictionary.js"></script>
+<script src="juicer.js"></script>
+<script src="app.js"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</body>
+</html>
