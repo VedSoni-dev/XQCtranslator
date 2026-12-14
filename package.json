@@ -1,0 +1,21 @@
+{
+  "name": "xqc-translator",
+  "version": "1.0.0",
+  "description": "Turns rambling, dictated prompts into precise technical specs. A skill for Claude Code and Codex.",
+  "license": "MIT",
+  "bin": {
+    "juicer": "skills/xqc-translator/scripts/juicer.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "glossary": "node skills/xqc-translator/scripts/juicer.js --glossary > skills/xqc-translator/references/glossary.md"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VedSoni-dev/XQCtranslator.git"
+  },
+  "homepage": "https://github.com/VedSoni-dev/XQCtranslator"
+}

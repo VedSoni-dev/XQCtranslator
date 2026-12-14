@@ -1,0 +1,11 @@
+{
+  "name": "xqc-translator",
+  "owner": { "name": "Vedant Soni" },
+  "plugins": [
+    {
+      "name": "xqc-translator",
+      "source": "./",
+      "description": "Turns rambling, dictated prompts into precise technical specs before the agent starts coding."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "xqc-translator",
+  "description": "Turns rambling, dictated prompts into precise technical specs before the agent starts coding. Juicer-to-engineer translation.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": ["dictation", "voice", "prompting", "skill", "meme"]
+}
