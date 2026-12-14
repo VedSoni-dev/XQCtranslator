@@ -317,7 +317,8 @@ skills/xqc-translator/
   scripts/dictionary.js      the Juicer Dictionary™
   scripts/juicer.js          offline CLI
 site/                        the GitHub Pages site (live demo runs the same engine)
-scripts/build-site.js        assembles the site into _site/ (CI deploys it)
+scripts/build-site.js        assembles the site into _site/
+scripts/deploy-site.js       `npm run deploy`: publishes _site/ to the gh-pages branch
 test/                        node:test suite (zero deps)
 install.sh / install.ps1     copy the skill into Claude Code + Codex
 ```

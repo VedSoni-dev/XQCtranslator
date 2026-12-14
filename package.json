@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test",
     "glossary": "node skills/xqc-translator/scripts/juicer.js --glossary > skills/xqc-translator/references/glossary.md",
-    "site": "node scripts/build-site.js"
+    "site": "node scripts/build-site.js",
+    "deploy": "node scripts/deploy-site.js"
   },
   "engines": {
     "node": ">=18"
